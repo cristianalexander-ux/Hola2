@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1 align="center">Modal Interactivo</h1>
+
+<center>
+<button id="openBtn">Abrir Ventana</button>
+</center>
+
+<button onclick="window.location.href='index.html'">Inicio</button>
+
+  <button onclick="window.location.href='eventos.html'">eventos</button>
+  
+  <button onclick="window.location.href='Tarea.html'">Tarea</button>
+  
+  <button onclick="window.location.href='emergente.html'">emergente</button>
+
+  <button onclick="window.location.href='Formulario.html'">Formulario</button>
+
+<br>
+
+<!-- Modal -->
+<div id="modal" hidden>
+
+  <center>
+    <h2>Hola!</h2>
+    <p>Este es un modal interactivo</p>
+
+    <button id="closeBtn">Cerrar</button>
+  </center>
+
+</div>
+
+<script>
+// Elementos
+let modal = document.getElementById("modal");
+let openBtn = document.getElementById("openBtn");
+let closeBtn = document.getElementById("closeBtn");
+
+// Abrir modal
+openBtn.addEventListener("click", function() {
+  modal.hidden = false;
+});
+
+// Cerrar modal
+closeBtn.addEventListener("click", function() {
+  modal.hidden = true;
+});
+
+// Cerrar si hacen click fuera (simulación simple)
+window.addEventListener("click", function(event) {
+  if (event.target === modal) {
+    modal.hidden = true;
+  }
+});
+</script>
+
+</body>
+</html>

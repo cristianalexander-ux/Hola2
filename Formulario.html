@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1 align="center">Registro</h1>
+
+<center>
+
+<form id="signupForm">
+
+  <p>
+    <label>Nombre:</label><br>
+    <input id="name" type="text" placeholder="Tu nombre">
+    <br>
+    <span id="nameError"></span>
+  </p>
+
+  <p>
+    <label>Correo:</label><br>
+    <input id="email" type="text" placeholder="Tu correo">
+    <br>
+    <span id="emailError"></span>
+  </p>
+  
+  <p>
+    <label>Contraseña:</label><br>
+    <input id="password" type="password" placeholder="Tu contraseña">
+    <br>
+    <span id="passwordError"></span>
+  </p>
+
+  <br>
+
+  <button type="submit">Registrarse</button>
+
+  <button onclick="window.location.href='index.html'">Inicio</button>
+
+  <button onclick="window.location.href='eventos.html'">eventos</button>
+  
+  <button onclick="window.location.href='Tarea.html'">Tarea</button>
+  
+  <button onclick="window.location.href='emergente.html'">emergente</button>
+
+  <button onclick="window.location.href='Formulario.html'">Formulario</button>
+
+</form>
+
+<p id="success"></p>
+
+</center>
+
+<script>
+// Evento del formulario
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  // Obtener valores
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  // Limpiar mensajes
+  document.getElementById("nameError").innerHTML = "";
+  document.getElementById("emailError").innerHTML = "";
+  document.getElementById("passwordError").innerHTML = "";
+  document.getElementById("success").innerHTML = "";
+
+  let valid = true;
+
+  // Validar nombre
+  if (name === "") {
+    document.getElementById("nameError").innerHTML = "El nombre es obligatorio";
+    valid = false;
+  }
+
+  // Validar correo
+  if (!email.includes("@")) {
+    document.getElementById("emailError").innerHTML = "Correo inválido";
+    valid = false;
+  }
+
+  // Validar contraseña
+  if (password.length < 4) {
+    document.getElementById("passwordError").innerHTML = "Mínimo 4 caracteres";
+    valid = false;
+  }
+
+  // Si todo está bien
+  if (valid) {
+    document.getElementById("success").innerHTML = "Registro exitoso 🎉";
+  }
+});
+</script>
+
+</body>
+</html>

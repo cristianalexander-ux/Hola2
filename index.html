@@ -1,0 +1,72 @@
+<h1 align="center"> Contador Interactivo</h1>
+
+<center>
+
+  <h2 id="count">0</h2>
+
+  <p>
+    <button onclick="increaseCount()">➕ Sumar</button>
+    <button onclick="decreaseCount()">➖ Restar</button>
+  </p>
+
+  <p>
+    <button onclick="resetCount()">🔄 Reset</button>
+    <button onclick="saveCount()">💾 Guardar</button>
+    <button onclick="loadCount()">📂 Cargar</button>
+  </p>
+
+  <button onclick="window.location.href='index.html'">Inicio</button>
+
+  <button onclick="window.location.href='eventos.html'">eventos</button>
+  
+  <button onclick="window.location.href='Tarea.html'">Tarea</button>
+  
+  <button onclick="window.location.href='emergente.html'">emergente</button>
+
+  <button onclick="window.location.href='Formulario.html'">Formulario</button>
+
+</center>
+
+<script>
+// Variable del contador
+let count = 0;
+
+// Mostrar el valor
+function updateCount() {
+  document.getElementById("count").innerHTML = count;
+}
+
+// Sumar
+function increaseCount() {
+  count++;
+  updateCount();
+}
+
+// Restar
+function decreaseCount() {
+  count--;
+  updateCount();
+}
+
+// Resetear
+function resetCount() {
+  count = 0;
+  updateCount();
+}
+
+// Guardar
+function saveCount() {
+  localStorage.setItem("count", count);
+  alert("Guardado correctamente ✅");
+}
+
+// Cargar
+function loadCount() {
+  let saved = localStorage.getItem("count");
+  if (saved !== null) {
+    count = Number(saved);
+  }
+  updateCount();
+  alert("Datos cargados 📂");
+}
+</script>

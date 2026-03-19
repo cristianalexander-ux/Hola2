@@ -1,0 +1,61 @@
+<h1 align="center">Adivina el Número</h1>
+
+<center>
+
+<p>Estoy pensando en un número del 1 al 10 </p>
+
+<input type="number" id="userNumber" placeholder="Escribe un número">
+
+<br><br>
+
+<button id="btnCheck">Probar</button>
+<button id="btnReset">Nuevo Juego</button>
+
+<p id="message">Intenta adivinar</p>
+
+<p>Intentos: <span id="attempts">0</span></p>
+
+<button onclick="window.location.href='index.html'">Inicio</button>
+
+  <button onclick="window.location.href='eventos.html'">eventos</button>
+  
+  <button onclick="window.location.href='Tarea.html'">Tarea</button>
+  
+  <button onclick="window.location.href='emergente.html'">emergente</button>
+
+  <button onclick="window.location.href='Formulario.html'">Formulario</button>
+</center>
+
+<script>
+// Número secreto
+let secretNumber = Math.floor(Math.random() * 10) + 1;
+let attempts = 0;
+
+// Eventos
+document.getElementById("btnCheck").addEventListener("click", checkNumber);
+document.getElementById("btnReset").addEventListener("click", resetGame);
+
+// Función para verificar
+function checkNumber() {
+  let userNumber = Number(document.getElementById("userNumber").value);
+  attempts++;
+  document.getElementById("attempts").innerHTML = attempts;
+
+  if (userNumber === secretNumber) {
+    document.getElementById("message").innerHTML = "¡Correcto! Adivinaste el número";
+  } else if (userNumber < secretNumber) {
+    document.getElementById("message").innerHTML = "Muy bajo, intenta otra vez";
+  } else {
+    document.getElementById("message").innerHTML = "Muy alto, intenta otra vez";
+  }
+}
+
+// Reiniciar juego
+function resetGame() {
+  secretNumber = Math.floor(Math.random() * 10) + 1;
+  attempts = 0;
+  document.getElementById("attempts").innerHTML = attempts;
+  document.getElementById("message").innerHTML = "Nuevo juego, intenta adivinar";
+  document.getElementById("userNumber").value = "";
+}
+</script>

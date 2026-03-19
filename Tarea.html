@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1 align="center">Lista de Tareas</h1>
+
+<center>
+
+<input id="task" placeholder="Escribe una tarea">
+<button onclick="addTask()">Agregar</button>
+
+<br><br>
+
+<ul id="list"></ul>
+
+<p>Total de tareas: <span id="total">0</span></p>
+
+<button onclick="window.location.href='index.html'">Inicio</button>
+
+  <button onclick="window.location.href='eventos.html'">eventos</button>
+  
+  <button onclick="window.location.href='Tarea.html'">Tarea</button>
+  
+  <button onclick="window.location.href='emergente.html'">emergente</button>
+
+  <button onclick="window.location.href='Formulario.html'">Formulario</button>
+  
+
+<button onclick="clearAll()">Borrar Todo</button>
+
+</center>
+
+<script>
+// Array de tareas
+let tasks = [];
+
+// Agregar tarea
+function addTask() {
+  let taskInput = document.getElementById("task");
+  let taskText = taskInput.value;
+
+  if (taskText === "") {
+    alert("Escribe una tarea primero");
+    return;
+  }
+
+  tasks.push(taskText);
+  taskInput.value = "";
+  showTasks();
+}
+
+// Mostrar tareas
+function showTasks() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  for (let i = 0; i < tasks.length; i++) {
+    list.innerHTML += 
+      "<li>" + tasks[i] + 
+      " <button onclick='deleteTask(" + i + ")'>X</button></li>";
+  }
+
+  document.getElementById("total").innerHTML = tasks.length;
+}
+
+// Eliminar tarea
+function deleteTask(index) {
+  tasks.splice(index, 1);
+  showTasks();
+}
+
+// Borrar todo
+function clearAll() {
+  tasks = [];
+  showTasks();
+}
+
+</script>
+
+</body>
+</html>
